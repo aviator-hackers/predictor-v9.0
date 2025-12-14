@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aviator Predictor – Dashboard</title>
+
+  <!-- SEO -->
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="User dashboard for Aviator Predictor. Access verified tools and insights." />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0e0e0e;
+      color: #fff;
+    }
+    nav {
+      background: #1a1a1a;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333;
+    }
+    nav h2 {
+      margin: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #151515;
+      border-radius: 10px;
+      border: 1px solid #333;
+    }
+    button {
+      padding: 10px 15px;
+      background: #e63946;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #c72f3a;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <h2>Aviator Predictor</h2>
+    <button id="logoutBtn">Logout</button>
+  </nav>
+
+  <div class="container">
+    <h2>Welcome to your dashboard</h2>
+    <p id="userEmail">Loading...</p>
+
+    <h3>Your Tools</h3>
+    <ul>
+      <li>✔ Predictor Tool (coming later)</li>
+      <li>✔ Account management</li>
+      <li>✔ Email verification status</li>
+      <li>✔ Subscription status</li>
+    </ul>
+  </div>
+
+  <script>
+    // Fetch user data from backend
+    fetch('/api/me')
+      .then(async res => {
+        if (res.status === 401) {
+          window.location.href = '/login.html';
+          return;
+        }
+        const data = await res.json();
+        document.getElementById('userEmail').textContent = `Logged in as: ${data.email}`;
+      })
+      .catch(() => {
+        window.location.href = '/login.html';
+      });
+
+    document.getElementById('logoutBtn').onclick = () => {
+      fetch('/api/logout', { method: 'POST' })
+        .then(() => window.location.href = '/login.html');
+    };
+  </script>
+</body>
+</html>

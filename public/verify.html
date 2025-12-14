@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Email Verification | AviatorPredictor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Verify your email to complete account setup.">
+  <style>
+      body {
+          font-family: Arial, sans-serif;
+          background: #f4f4f4;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+          margin: 0;
+      }
+      .box {
+          background: white;
+          padding: 30px;
+          width: 360px;
+          border-radius: 10px;
+          box-shadow: 0 0 15px rgba(0,0,0,0.1);
+          text-align: center;
+      }
+      input {
+          width: 100%;
+          padding: 12px;
+          margin-top: 15px;
+          border-radius: 6px;
+          border: 1px solid #ccc;
+      }
+      button {
+          width: 100%;
+          margin-top: 20px;
+          padding: 12px;
+          border: none;
+          background: #007bff;
+          color: white;
+          font-size: 16px;
+          cursor: pointer;
+          border-radius: 6px;
+      }
+      button:hover {
+          background: #0056b3;
+      }
+      .msg {
+          margin-top: 20px;
+          font-size: 14px;
+      }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Email Verification</h2>
+    <p>Enter the verification code sent to your email.</p>
+
+    <input id="code" type="text" placeholder="Verification Code">
+
+    <button onclick="verify()">Verify</button>
+
+    <div class="msg" id="msg"></div>
+  </div>
+
+<script>
+async function verify() {
+    const code = document.getElementById("code").value.trim();
+    const msg = document.getElementById("msg");
+
+    if (!code) {
+        msg.innerHTML = "⚠️ Code is required.";
+        msg.style.color = "red";
+        return;
+    }
+
+    const res = await fetch("/verify-email?token=" + encodeURIComponent(code));
+    const data = await res.json();
+
+    if (data.success) {
+        msg.style.color = "green";
+        msg.innerHTML = "✔️ Verification successful! Redirecting...";
+        setTimeout(() => {
+            window.location.href = "/dashboard.html";
+        }, 1200);
+    } else {
+        msg.style.color = "red";
+        msg.innerHTML = data.error || "Invalid or expired code.";
+    }
+}
+</script>
+
+</body>
+</html>

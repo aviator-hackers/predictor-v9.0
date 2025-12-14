@@ -1,0 +1,18 @@
+{
+  "name": "aviatorpredictor",
+  "version": "1.0.0",
+  "description": "Full authentication + email verification + cron email sender + SEO web app",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cron": "^3.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.9.8",
+    "pg": "^8.11.3"
+  }
+}
